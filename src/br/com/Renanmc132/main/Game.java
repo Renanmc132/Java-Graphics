@@ -39,7 +39,12 @@ public class Game extends Canvas implements Runnable {
     }
 
     public synchronized void stop(){
-
+        isRunning = false;
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     static void main() {
@@ -91,6 +96,8 @@ public class Game extends Canvas implements Runnable {
                 frames = 0;
                 timer += 1000;
             }
+
         }
+        stop();
     }
 }
